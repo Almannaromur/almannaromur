@@ -133,12 +133,13 @@ export const solutions: Record<Locale, SolutionsContent> = {
   },
 
   // English: the professional translation (is-to-en, November 2026), word for word.
-  // Not in that document: the page description (left in Icelandic) and the text on the
-  // back of the "Language resources" card (translated in-house).
+  // Not in that document: the page description (written for the rebuild and approved by
+  // Almannarómur on 30 November 2026) and the text on the back of the "Language resources"
+  // card (translated in-house).
   en: {
     title: 'Solutions & Services',
     description:
-      'Yfirlit yfir máltæknilausnir, gögn, reikniafl, þekkingu og stuðning sem Almannarómur veitir aðgang að.', // untranslated
+      'An overview of the language technology solutions, data, computing power, knowledge, and support that Almannarómur provides access to.',
     maturity: {
       heading: 'AI maturity assessment',
       text: 'Kveikja is a partnership that helps companies and organizations assess where they stand on AI adoption and skills development. This service is in development and is expected in fall 2026.',

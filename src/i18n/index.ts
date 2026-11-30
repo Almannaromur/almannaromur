@@ -67,8 +67,10 @@ const ui = {
     notFoundCta: 'Fara á forsíðu',
     idNumber: 'Kt.',
   },
-  // English: only wording from the professional translation (is-to-en, November 2026).
-  // Strings marked "untranslated" are not in that document and stay in Icelandic until they are.
+  // English: the wording of the professional translation (is-to-en, November 2026). The strings it
+  // did not cover (skip link, menu and card labels, mailing list messages, page not found, "ID:")
+  // were written for the rebuild and approved by Almannarómur on 30 November 2026.
+  // A string added later without English keeps the Icelandic and is marked "untranslated".
   en: {
     siteName: 'Almannarómur',
     // The organisation's description from the homepage text. Almannarómur asked for "Artificial
@@ -77,8 +79,8 @@ const ui = {
     // The homepage introduction, with the same change of order.
     siteDescription:
       "Almannarómur is Iceland's Center for Artificial Intelligence and Language Technology. We make sure Icelandic works in the technology people use every day, and help Iceland put AI to work on its own terms. We are an independent non-profit foundation.",
-    skipToContent: 'Fara beint í efni', // untranslated
-    menu: 'Valmynd', // untranslated
+    skipToContent: 'Skip to content',
+    menu: 'Menu',
     nav: {
       projects: 'Projects',
       solutions: 'Solutions',
@@ -90,31 +92,30 @@ const ui = {
     switchLanguageLabel: 'Skipta yfir í íslensku',
     readMore: 'Learn more',
     openSite: 'Visit website',
-    flipShow: 'Sýna lýsingu', // untranslated
-    flipHide: 'Fela lýsingu', // untranslated
-    staffShowBio: 'Sýna lýsingu', // untranslated
+    flipShow: 'Show description',
+    flipHide: 'Hide description',
+    staffShowBio: 'Show description',
     contactHeading: 'Want to work with us, or have an idea to share?',
     contactCta: 'Send us an email',
     newsletterHeading: 'Sign up for our newsletter',
     newsletterEmail: 'Enter your email address',
     newsletterSubmit: 'Subscribe',
-    // untranslated: while these are empty, the English page shows the mailing service's own
-    // English message (for example "Thank you for subscribing!").
-    newsletterSuccess: '',
-    newsletterConfirm: '',
-    newsletterAlready: '',
-    newsletterInvalid: '',
-    newsletterTooMany: '',
-    newsletterFailed: '',
+    // Left empty, one of these would show the mailing service's own English message instead.
+    newsletterSuccess: 'Thank you for signing up!',
+    newsletterConfirm: 'Almost there! We have sent you an email to confirm your subscription.',
+    newsletterAlready: 'This email address is already on the mailing list.',
+    newsletterInvalid: 'Check the email address and try again.',
+    newsletterTooMany: 'Too many attempts. Try again in a few minutes.',
+    newsletterFailed: 'We could not sign you up. Try again later.',
     // The news pages exist in Icelandic only, so these five are never shown in English.
     newsAll: 'Allt',
     newsEmpty: 'Ekkert efni í þessum flokki enn sem komið er.',
     newsMore: 'Sjá fleiri fréttir',
     newsBack: 'Til baka í Á döfinni',
     moreNews: 'Fleira á döfinni',
-    notFoundTitle: 'Síða fannst ekki', // untranslated
-    notFoundBody: 'Síðan sem þú leitar að er ekki til eða hefur verið færð.', // untranslated
-    notFoundCta: 'Fara á forsíðu', // untranslated
+    notFoundTitle: 'Page not found',
+    notFoundBody: 'The page you are looking for does not exist or has been moved.',
+    notFoundCta: 'Go to the homepage',
     idNumber: 'ID:',
   },
 } as const;
