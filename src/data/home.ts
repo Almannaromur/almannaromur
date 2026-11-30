@@ -37,7 +37,6 @@ export const home: Record<Locale, HomeContent> = {
     featuredHeading: 'Verkefni',
     featured: [
       // The live site's card since 16 November 2026; it leads to Íslenska í erlendum lausnum.
-      // The English homepage keeps "Icelandic in Technology" until this card is translated.
       {
         slug: 'islenska',
         title: 'Skorum á Apple',
@@ -133,10 +132,11 @@ export const home: Record<Locale, HomeContent> = {
     },
     featuredHeading: 'Projects',
     featured: [
+      // As on the Icelandic homepage: the appeal to Apple, which leads to Icelandic in Global Technology.
       {
-        slug: 'maltaekni',
-        title: 'Icelandic in Technology',
-        text: 'Every major technology solution should be available in good Icelandic. We work to increase the number of solutions that perform well in Icelandic, and develop high-quality training data and software that support Icelandic in technology.',
+        slug: 'islenska',
+        title: 'We call on Apple',
+        text: 'Almannarómur and Business Iceland, in collaboration with the Ministry of Culture, Innovation and Higher Education, call on Apple to bring Icelandic into all its products. It is almost as easy as pressing a button. Sign and join the campaign.',
       },
       {
         slug: 'new-nordics',

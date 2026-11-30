@@ -38,7 +38,9 @@ Each route file in `src/pages/` is a thin wrapper around a template in `src/view
 
 ### English text
 
-The English text is the professional translation received in November 2026, word for word. Where that translation has no text, headings and short labels are left in Icelandic and body text is placeholder text ("Lorem ipsum …"). To find what is still waiting for a translation, search `src/` for `Lorem ipsum`, `PLACEHOLDER` and `untranslated`.
+The English text is the professional translation received in November 2026, word for word. A few passages that were not in it were translated in-house on 27 November 2026 and are carried word for word as well, with their spelling brought into line with the American spelling of the professional translation: the introduction on the Projects page; the card texts of Íslenska í tækni, Þín íslenska er málið and New Nordics AI; the text under "Markmið" and "Skorum á Apple" on Íslenska í erlendum lausnum; the four articles of Skerfur's allocation rules; the back of the "Language resources" card; and Anna Margrét Gunnarsdóttir's description. The last short texts were written during the rebuild and approved by Almannarómur on 30 November 2026: the interface labels and messages, the four headings on Íslenska í erlendum lausnum, three card texts (the appeal to Apple on the homepage, UNESCO and Íslenska í erlendum lausnum on the Projects page), two picture descriptions and the description of the Solutions page. Nothing is waiting for a translation now.
+
+When Icelandic text is added without English, leave headings and short labels in Icelandic, use placeholder text ("Lorem ipsum …") for body text, and mark the spot `untranslated`, so that a search of `src/` for `Lorem ipsum` and `untranslated` finds everything that is waiting.
 
 ## Links
 

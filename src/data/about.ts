@@ -122,7 +122,8 @@ export const about: Record<Locale, AboutContent> = {
   },
 
   // English: the professional translation (is-to-en, November 2026), word for word.
-  // Not in that document, so left in Icelandic: the two image descriptions (imageAlt).
+  // Not in that document: the two image descriptions (imageAlt), written for the rebuild and
+  // approved by Almannarómur on 30 November 2026.
   en: {
     title: 'What is Almanna\u00ADrómur?',
     description:
@@ -168,13 +169,13 @@ export const about: Record<Locale, AboutContent> = {
     founders: {
       heading: 'Founders',
       text: 'Almannarómur was founded in 2014 to ensure that Icelandic stands on an equal footing with other languages in the technology world.',
-      imageAlt: 'Merki stofnaðila Almannaróms',
+      imageAlt: "Logos of Almannarómur's founders",
     },
     staffHeading: 'Our team',
     board: {
       heading: 'Board of Directors',
       intro: 'Our board is made up of professionals from across the business community, each contributing their own expertise.',
-      imageAlt: 'Stjórn Almannaróms',
+      imageAlt: "Almannarómur's Board of Directors",
       groups: [
         { label: 'Chair', members: boardMembers.chair },
         { label: 'Board members', members: boardMembers.members },
