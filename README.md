@@ -38,7 +38,7 @@ Each route file in `src/pages/` is a thin wrapper around a template in `src/view
 
 ### English text
 
-The English text is the professional translation received in November 2026, word for word. A few passages that were not in it were translated in-house on 27 November 2026 and are carried word for word as well: the introduction on the Projects page; the card texts of Íslenska í tækni, Þín íslenska er málið and New Nordics AI; the text under "Markmið" and "Skorum á Apple" on Íslenska í erlendum lausnum; the four articles of Skerfur's allocation rules; the back of the "Language resources" card; and Anna Margrét Gunnarsdóttir's description. Where neither has a text, headings and short labels are left in Icelandic and body text is placeholder text ("Lorem ipsum …"). To find what is still waiting for a translation, search `src/` for `Lorem ipsum` and `untranslated`.
+The English text is the professional translation received in November 2026, word for word. A few passages that were not in it were translated in-house on 27 November 2026 and are carried word for word as well, with their spelling brought into line with the American spelling of the professional translation: the introduction on the Projects page; the card texts of Íslenska í tækni, Þín íslenska er málið and New Nordics AI; the text under "Markmið" and "Skorum á Apple" on Íslenska í erlendum lausnum; the four articles of Skerfur's allocation rules; the back of the "Language resources" card; and Anna Margrét Gunnarsdóttir's description. Where neither has a text, headings and short labels are left in Icelandic and body text is placeholder text ("Lorem ipsum …"). To find what is still waiting for a translation, search `src/` for `Lorem ipsum` and `untranslated`.
 
 ## Links
 

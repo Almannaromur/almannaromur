@@ -115,7 +115,7 @@ const ui = {
     notFoundTitle: 'Síða fannst ekki', // untranslated
     notFoundBody: 'Síðan sem þú leitar að er ekki til eða hefur verið færð.', // untranslated
     notFoundCta: 'Fara á forsíðu', // untranslated
-    idNumber: 'Kt.', // untranslated
+    idNumber: 'ID:',
   },
 } as const;
 
