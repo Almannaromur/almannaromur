@@ -168,13 +168,13 @@ export const about: Record<Locale, AboutContent> = {
     founders: {
       heading: 'Founders',
       text: 'Almannarómur was founded in 2014 to ensure that Icelandic stands on an equal footing with other languages in the technology world.',
-      imageAlt: 'Merki stofnaðila Almannaróms',
+      imageAlt: 'Merki stofnaðila Almannaróms', // untranslated
     },
     staffHeading: 'Our team',
     board: {
       heading: 'Board of Directors',
       intro: 'Our board is made up of professionals from across the business community, each contributing their own expertise.',
-      imageAlt: 'Stjórn Almannaróms',
+      imageAlt: 'Stjórn Almannaróms', // untranslated
       groups: [
         { label: 'Chair', members: boardMembers.chair },
         { label: 'Board members', members: boardMembers.members },

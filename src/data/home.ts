@@ -37,7 +37,7 @@ export const home: Record<Locale, HomeContent> = {
     featuredHeading: 'Verkefni',
     featured: [
       // The live site's card since 16 November 2026; it leads to Íslenska í erlendum lausnum.
-      // The English homepage keeps "Icelandic in Technology" until this card is translated.
+      // untranslated: the English homepage keeps "Icelandic in Technology" until this card is translated.
       {
         slug: 'islenska',
         title: 'Skorum á Apple',

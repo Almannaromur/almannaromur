@@ -134,11 +134,11 @@ export const solutions: Record<Locale, SolutionsContent> = {
 
   // English: the professional translation (is-to-en, November 2026), word for word.
   // Not in that document: the page description (left in Icelandic) and the text on the
-  // back of the "Language resources" card (placeholder text until it is translated).
+  // back of the "Language resources" card (translated in-house).
   en: {
     title: 'Solutions & Services',
     description:
-      'Yfirlit yfir máltæknilausnir, gögn, reikniafl, þekkingu og stuðning sem Almannarómur veitir aðgang að.',
+      'Yfirlit yfir máltæknilausnir, gögn, reikniafl, þekkingu og stuðning sem Almannarómur veitir aðgang að.', // untranslated
     maturity: {
       heading: 'AI maturity assessment',
       text: 'Kveikja is a partnership that helps companies and organizations assess where they stand on AI adoption and skills development. This service is in development and is expected in fall 2026.',
@@ -172,8 +172,8 @@ export const solutions: Record<Locale, SolutionsContent> = {
         },
         {
           title: 'Language resources',
-          // PLACEHOLDER: this text is not in the translation document.
-          text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+          // Translated in-house (November 2026); not in the professional translation.
+          text: 'Language resources comprise linguistic datasets and support tools. Linguistic datasets include text corpora, lexical resources and speech data. They are used, for example, to train language and acoustic models for various language technology applications. Support tools are needed to prepare data for use in language technology, and they also perform basic text analysis, which is often the first step in more complex language technology software. A sufficient amount of relevant data and reliable support tools are the foundation and prerequisite for all development in language technology.',
           links: [
             { label: 'Software repositories for support tools', href: `${REPO}/nlp` },
             { label: 'Software repositories for language resources', href: `${REPO}/checker` },
