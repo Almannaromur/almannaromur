@@ -2,12 +2,11 @@ import { collection, config, fields } from '@keystatic/core';
 import { block, inline, wrapper } from '@keystatic/core/content-components';
 
 /**
- * Storage: local files while developing, GitHub once
- * PUBLIC_KEYSTATIC_GITHUB_REPO ("owner/repo") is set in the environment.
+ * Storage: local files while developing (`npm run dev`), Keystatic Cloud on the
+ * deployed site. The Cloud project is set up at https://keystatic.cloud and
+ * linked to the GitHub repo there.
  */
-const githubRepo = import.meta.env.PUBLIC_KEYSTATIC_GITHUB_REPO as
-  | `${string}/${string}`
-  | undefined;
+const CLOUD_PROJECT = 'almannaromur/almannaromur';
 
 export const NEWS_CATEGORIES = [
   { label: 'Frétt', value: 'frett' },
@@ -17,7 +16,8 @@ export const NEWS_CATEGORIES = [
 ] as const;
 
 export default config({
-  storage: githubRepo ? { kind: 'github', repo: githubRepo } : { kind: 'local' },
+  storage: import.meta.env.DEV ? { kind: 'local' } : { kind: 'cloud' },
+  cloud: { project: CLOUD_PROJECT },
   ui: {
     brand: { name: 'Almannarómur' },
     navigation: ['news', 'staff'],

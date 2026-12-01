@@ -59,7 +59,7 @@ Run the second form against the Vercel preview before switching DNS. In Vercel, 
 
 ## Keystatic
 
-Locally Keystatic edits the files in this folder. In production it commits to GitHub: set the variables in `.env.example` in Vercel. Every editor needs a GitHub account with write access to the repository. A saved change triggers a Vercel rebuild and is live about a minute later.
+Locally Keystatic edits the files in this folder. On the deployed site it uses Keystatic Cloud (project `almannaromur/almannaromur`, set in `keystatic.config.ts`) and commits to GitHub. Editors sign in at `/keystatic` and are invited to the team at https://keystatic.cloud; no environment variables are needed. A saved change triggers a Vercel rebuild and is live about a minute later.
 
 ### News articles
 
