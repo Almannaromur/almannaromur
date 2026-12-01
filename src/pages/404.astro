@@ -1,23 +1,20 @@
 ---
 import Action from '../components/Action.astro';
 import PageHero from '../components/PageHero.astro';
-import { routes, useTranslations } from '../i18n';
+import { routes, useTranslations, type Locale } from '../i18n';
 import Base from '../layouts/Base.astro';
 
-// One 404 page for the whole site: Icelandic first, English underneath.
-const is = useTranslations('is');
-const en = useTranslations('en');
+// Rendered per request so the page can follow the language of the address
+// that was not found: English under /en, Icelandic everywhere else.
+export const prerender = false;
+
+const locale: Locale = /^\/en(\/|$)/.test(Astro.url.pathname) ? 'en' : 'is';
+const t = useTranslations(locale);
 ---
 
-<Base locale="is" title={is.notFoundTitle} alternatePath={null}>
-  <PageHero lines={[is.notFoundTitle]}>
-    <p>{is.notFoundBody}</p>
-    <Action href={routes.home.is}>{is.notFoundCta}</Action>
+<Base locale={locale} title={t.notFoundTitle} alternatePath={null}>
+  <PageHero lines={[t.notFoundTitle]}>
+    <p>{t.notFoundBody}</p>
+    <Action href={routes.home[locale]}>{t.notFoundCta}</Action>
   </PageHero>
-
-  <section class="page-frame flex flex-col items-start gap-6 pt-8" lang="en">
-    <h2 class="type-heading-32">{en.notFoundTitle}</h2>
-    <p class="type-body-20">{en.notFoundBody}</p>
-    <Action href={routes.home.en}>{en.notFoundCta}</Action>
-  </section>
 </Base>
