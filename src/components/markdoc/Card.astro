@@ -38,6 +38,7 @@ if (icon && !iconImage) throw new Error(`Card icon not found: src/assets/icons/p
     photo && (
       <Image
         src={photo}
+        data-photo
         alt=""
         widths={[450, 700, 1400]}
         sizes="(min-width: 1000px) 50vw, 100vw"

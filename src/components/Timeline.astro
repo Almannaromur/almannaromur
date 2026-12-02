@@ -80,6 +80,7 @@ const { heading, milestones } = Astro.props;
                 {item.image && (
                   <Image
                     src={item.image}
+                    data-photo
                     alt=""
                     width={(item.imageSize?.[0] ?? 320) * 2}
                     loading="lazy"

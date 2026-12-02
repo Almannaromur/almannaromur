@@ -384,6 +384,33 @@
     }
   }
 
+  /*
+   * Photos: every picture marked data-photo, and every picture in article text,
+   * is a flat warm tint until its file has arrived, then fades to the picture
+   * (the script in the head of Base.astro adds .is-loaded and .is-fading).
+   * The tint is made with a filter so it needs no wrapper element: contrast(0)
+   * flattens the whole box to mid grey, sepia and brightness then bring that
+   * grey to #efe9e3 (brown at 8% on the canvas colour). Nothing changes without JavaScript.
+   */
+  html.js :is(img[data-photo], .prose p > img):not(.is-loaded) {
+    background-color: gray;
+    filter: contrast(0) sepia(0.127) brightness(1.794);
+  }
+  html.js :is(img[data-photo], .prose p > img).is-fading {
+    transition: filter 0.3s ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.js :is(img[data-photo], .prose p > img).is-fading {
+      transition: none;
+    }
+  }
+  @media print {
+    html.js :is(img[data-photo], .prose p > img):not(.is-loaded) {
+      background-color: transparent;
+      filter: none;
+    }
+  }
+
   /* Washes behind the navigation and page hero (gradient stops from the Figma screens). */
   .hero-wash-home {
     background: linear-gradient(180deg, var(--color-blue) 0%, var(--color-yellow) 65%, var(--color-canvas) 100%);

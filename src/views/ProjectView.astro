@@ -58,6 +58,7 @@ const hasAlternate = (await getProjectSlugs(other)).has(project.slug);
           >
             <Image
               src={wideImage}
+              {/* Artwork on its own coloured background gets no tint: the background is the placeholder. */ ...(heroBackground ? {} : { 'data-photo': true })}
               alt=""
               widths={[750, 1400, 2048]}
               sizes="(min-width: 1440px) 1376px, 100vw"

@@ -54,6 +54,7 @@ const media = [
     image && (
       <Image
         src={image}
+        data-photo
         alt=""
         widths={isListing ? [680, 1360] : [450, 900]}
         sizes={isListing ? '(min-width: 1000px) 50vw, 100vw' : '(min-width: 1000px) 33vw, 100vw'}

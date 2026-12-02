@@ -80,6 +80,26 @@ const switchPath = alternatePath ?? routes.home[other];
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
+    <!--
+      Photos (see "Photos" in global.css) show a flat tint until their file has arrived.
+      A photo that arrives after the page has been painted fades in; one that was
+      ready in time (cached, or simply fast) is shown at once.
+    -->
+    <script is:inline>
+      (() => {
+        let painted = false;
+        requestAnimationFrame(() => requestAnimationFrame(() => (painted = true)));
+        const arrived = (event) => {
+          const img = event.target;
+          if (img.tagName !== 'IMG' || !img.matches('[data-photo], .prose p > img')) return;
+          if (painted && event.type === 'load') img.classList.add('is-fading');
+          img.classList.add('is-loaded');
+        };
+        // Neither event bubbles, so listen on the way down. A failed photo is released too, to show its alt text.
+        document.addEventListener('load', arrived, true);
+        document.addEventListener('error', arrived, true);
+      })();
+    </script>
   </head>
   <body class="relative flex min-h-dvh flex-col">
     <a
