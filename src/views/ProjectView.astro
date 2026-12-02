@@ -61,7 +61,7 @@ const hasAlternate = (await getProjectSlugs(other)).has(project.slug);
               alt=""
               widths={[750, 1400, 2048]}
               sizes="(min-width: 1440px) 1376px, 100vw"
-              loading="eager"
+              priority
               class:list={
                 heroBackground
                   ? 'h-[103%] w-auto max-w-none'
