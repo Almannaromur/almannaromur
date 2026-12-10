@@ -62,7 +62,7 @@ export const home: Record<Locale, HomeContent> = {
       },
       {
         audience: 'Fyrir fyrirtæki og stofnanir',
-        title: 'Stuðningur við innleiðingu',
+        title: 'Stuðningur við fyrirtæki og stofnanir',
         text: 'Ráðgjöf, reikniafl og styrkir til að innleiða gervigreind og máltækni.',
         cta: 'Fá stuðning',
         link: { page: 'solutions', hash: 'studningur' },
@@ -215,7 +215,7 @@ export const home: Record<Locale, HomeContent> = {
       },
       {
         audience: 'For businesses and public bodies',
-        title: 'Support for adoption',
+        title: 'Support for businesses and institutions',
         text: 'Advice, computing power and grants for putting AI and language technology to work.',
         cta: 'Get support',
         link: { page: 'solutions', hash: 'studningur' },
