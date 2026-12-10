@@ -12,7 +12,9 @@ import Accordion from '../components/Accordion.astro';
 import FlipCard from '../components/FlipCard.astro';
 import PageHero from '../components/PageHero.astro';
 import StaffCard from '../components/StaffCard.astro';
+import Timeline from '../components/Timeline.astro';
 import { about } from '../data/about';
+import { home } from '../data/home';
 import { otherLocale, routes, useTranslations, type Locale } from '../i18n';
 import Base from '../layouts/Base.astro';
 import { getStaff } from '../lib/content';
@@ -26,6 +28,25 @@ const c = about[locale];
 const t = useTranslations(locale);
 const pageTitle = c.title.replace(/­/g, '');
 const staff = await getStaff();
+
+// The timeline and the common questions were on the homepage until December 2026; their text is still in data/home.ts.
+const h = home[locale];
+// Displayed size (width, height) of each timeline photo, as on the live site.
+const TIMELINE_PHOTO_SIZES: Record<string, [number, number]> = {
+  't1.png': [530, 300],
+  't2.png': [246, 346],
+  't3.png': [417, 270],
+  't4.png': [261, 220],
+  't5.png': [349, 248],
+  't6.png': [475, 346],
+};
+const timelineImages = import.meta.glob<{ default: ImageMetadata }>('../assets/images/timeline/*', { eager: true });
+const milestones = h.timeline.map((item) => ({
+  year: item.year,
+  text: item.text,
+  image: item.image ? timelineImages[`../assets/images/timeline/${item.image}`]?.default : undefined,
+  imageSize: item.image ? TIMELINE_PHOTO_SIZES[item.image] : undefined,
+}));
 
 // "Hvað er / Almannarómur?": the organisation's name goes on its own line.
 const split = c.title.lastIndexOf(' ');
@@ -136,6 +157,10 @@ const body = 'text-xl leading-[1.34]';
     </div>
   </section>
 
+  <div class="mb-16 md:mb-[100px]">
+    <Timeline heading={h.timelineHeading} milestones={milestones} />
+  </div>
+
   <!-- Founders -->
   <section class="page-frame pb-16 md:pb-[142px]">
     <div class={section}>
@@ -245,6 +270,24 @@ const body = 'text-xl leading-[1.34]';
             ))
           }
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Common questions -->
+  <section class="page-frame pb-10 pt-10 md:pb-[42px] md:pt-[58px]">
+    <div class:list={[section, 'split']}>
+      <h2 class={heading}>{h.faqHeading}</h2>
+      <div class="min-w-0">
+        {
+          h.faq.map((item) => (
+            <Accordion question={item.question}>
+              {item.answer.map((p) => <p>{p}</p>)}
+              {item.list && <ul>{item.list.map((li) => <li>{li}</li>)}</ul>}
+              {item.after?.map((p) => <p>{p}</p>)}
+            </Accordion>
+          ))
+        }
       </div>
     </div>
   </section>

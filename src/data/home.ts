@@ -4,14 +4,31 @@ import type { Locale } from '../i18n';
  * Homepage copy. Icelandic is taken from the live site (November 2026).
  * ENGLISH IS A DRAFT TRANSLATION: replace with approved copy.
  */
+/** Where a homepage link goes: a page of this site (with an optional #anchor), a project, or the report's own site. */
+export type HomeLink = { page: 'solutions' | 'about'; hash?: string } | { project: string } | { report: true };
+
 interface HomeContent {
-  hero: { lines: string[]; lede: string; cta: string };
+  /** `lines`: first line serif, second sans. `primary` goes to Lausnir, `secondary` to the support section there. */
+  hero: { lines: string[]; lede: string; primary: string; secondary: string };
+  /** The four things Almannarómur does, one card each, worded by what the visitor needs. */
+  areasHeading: string;
+  areas: {
+    audience: string;
+    title: string;
+    text: string;
+    cta: string;
+    link: HomeLink;
+    /** `status` marks something not yet available ("Í þróun"). An item without a link is plain text. */
+    items: { label: string; note?: string; status?: string; link?: HomeLink }[];
+  }[];
+  /** Results, all visible at once. `figure` is set large, `text` explains it. */
+  proofHeading: string;
+  proof: { figure: string; text: string }[];
   report: { eyebrow: string; title: string; text: string; cta: string };
   featuredHeading: string;
-  /** Project slugs shown on the homepage, with homepage-specific text. */
-  featured: { slug: string; title: string; text: string }[];
-  prioritiesHeading: string;
-  priorities: { title: string }[];
+  /** Project slugs shown on the homepage, with homepage-specific text. `chip` is the badge on the card. */
+  featured: { slug: string; title: string; text: string; chip: string }[];
+  /** Timeline and FAQ are shown on Um okkur. */
   timelineHeading: string;
   /** One entry per milestone. `image` is a file name in src/assets/images/timeline/. */
   timeline: { year: string; text: string; image?: string }[];
@@ -24,35 +41,90 @@ interface HomeContent {
 export const home: Record<Locale, HomeContent> = {
   is: {
     hero: {
-      lines: ['Tölum um', 'framtíðina'],
-      lede: 'Almannarómur, miðstöð gervigreindar og máltækni, sækir fram fyrir Ísland í stafrænum heimi. Almannarómur er óháð sjálfseignarstofnun.',
-      cta: 'Lesa meira um okkur',
+      lines: ['Við tryggjum að', 'tæknin tali íslensku'],
+      lede: 'Almannarómur er miðstöð gervigreindar og máltækni á Íslandi. Við byggjum upp opna innviði fyrir íslensku, styðjum fyrirtæki og stofnanir við að nýta gervigreind og vinnum með alþjóðlegum tæknifyrirtækjum að betri íslensku í lausnum þeirra.',
+      primary: 'Skoða lausnir og gögn',
+      secondary: 'Fá stuðning',
     },
+    areasHeading: 'Það sem við gerum',
+    areas: [
+      {
+        audience: 'Fyrir þróunaraðila og rannsakendur',
+        title: 'Opnir innviðir',
+        text: 'Gagnasöfn, hugbúnaður, líkön og mælipróf fyrir íslensku, öllum opin.',
+        cta: 'Skoða lausnir og gögn',
+        link: { page: 'solutions' },
+        items: [
+          { label: 'Gagnasöfn', note: 'Risamálheild, BÍN, talgögn' },
+          { label: 'Hugbúnaður og líkön', note: 'Talgreining, talgerving, vélþýðingar, málrýni' },
+          { label: 'Mælipróf', note: 'IceEval fyrir mállíkön' },
+        ],
+      },
+      {
+        audience: 'Fyrir fyrirtæki og stofnanir',
+        title: 'Stuðningur við innleiðingu',
+        text: 'Ráðgjöf, reikniafl og styrkir til að innleiða gervigreind og máltækni.',
+        cta: 'Fá stuðning',
+        link: { page: 'solutions', hash: 'studningur' },
+        items: [
+          { label: 'Ráðgjöf og þroskamat', note: 'Kveikja', link: { project: 'kveikja' } },
+          { label: 'Reikniafl og sérfræðiþekking', note: 'Glóð', link: { project: 'glod' } },
+          { label: 'Styrkir', note: 'Skerfur', link: { project: 'skerfur' } },
+        ],
+      },
+      {
+        audience: 'Fyrir tæknifyrirtæki og samstarfsaðila',
+        title: 'Íslenska í alþjóðlegri tækni',
+        text: 'Við vinnum með stærstu tæknifyrirtækjum heims og leiðum alþjóðlegt samstarf um tungumál í gervigreind.',
+        cta: 'Skoða samstarfið',
+        link: { project: 'islenska' },
+        items: [
+          { label: 'Íslenska í erlendum lausnum', note: 'OpenAI, Microsoft, Apple', link: { project: 'islenska' } },
+          { label: 'UNESCO', note: 'Fjölbreytni tungumála í gervigreind', link: { project: 'unesco' } },
+          { label: 'New Nordics AI', note: 'Norræn gervigreindarmiðstöð', link: { project: 'new-nordics' } },
+        ],
+      },
+      {
+        audience: 'Fyrir almenning, fjölmiðla og stjórnvöld',
+        title: 'Staða íslensku og gervigreindar',
+        text: 'Skýrslur, mælingar og fræðsla um hvar við stöndum.',
+        cta: 'Lesa skýrsluna',
+        link: { report: true },
+        items: [
+          { label: 'Staða gervigreindar á Íslandi', note: 'Skýrsla Almannaróms', link: { report: true } },
+          { label: 'Stigatafla', note: 'Íslenskugeta gervigreindarlíkana', status: 'Í þróun' },
+          { label: 'Málvöllur', note: 'Berðu saman svör tveggja líkana', status: 'Í þróun' },
+        ],
+      },
+    ],
+    proofHeading: 'Árangur',
+    proof: [
+      { figure: '2024', text: 'ChatGPT kemur út á íslensku, svar við ákalli Almannaróms og fleiri.' },
+      { figure: '2025', text: 'Microsoft Copilot kemur út á íslensku.' },
+      { figure: '1 ma.kr.+', text: 'í Evrópustyrkjum sem efla stafræna nýsköpun á Íslandi.' },
+      { figure: '12 verkefni', text: 'styrkt um samtals 60 m.kr. úr Skerfi árið 2025.' },
+    ],
     report: {
-      eyebrow: 'Staða gervigreindar',
-      title: 'Staða gervigreindar - ný útgáfa',
+      eyebrow: 'Ný útgáfa',
+      title: 'Staða gervigreindar á Íslandi',
       text: 'Gögn, þróun og sjónarmið um tækni sem er þegar farin að móta íslenskt samfélag. Nýjasta efni fer yfir umhverfisáhrif gervigreindar, yfirvofandi reglugerðir (AI act) og margt fleira.',
       cta: 'Skoða nánar',
     },
-    featuredHeading: 'Verkefni',
+    featuredHeading: 'Núna',
     featured: [
       // The live site's card since 16 November 2026; it leads to Íslenska í erlendum lausnum.
       {
         slug: 'islenska',
         title: 'Skorum á Apple',
         text: 'Almannarómur og Íslandsstofa í samstarfi við menningar-nýsköpunar og háskólaráðuneyti skora á Apple að innleiða íslensku í allar sínar lausnir. Það er nánast eins auðvelt og að ýta á takka. Skrifaðu undir og taktu þátt í átakinu.',
+        chip: 'Skrifaðu undir',
       },
       {
-        slug: 'new-nordics',
-        title: 'New Nordics AI',
-        text: 'New Nordics AI er miðstöð Norðurlanda og Eystrasaltsríkjanna fyrir hagnýta gervigreind. Almannarómur er stofnaðili og leiðandi í starfsemi miðstöðvarinnar.',
+        slug: 'thin-islenska',
+        title: 'Þín íslenska er málið',
+        text: 'Átak með Árnastofnun þar sem orðaforða úr íslensku atvinnulífi er safnað, svo tæknin læri að tala um íslenskan veruleika. Taktu þátt með þínu fyrirtæki eða stofnun.',
+        chip: 'Taktu þátt',
       },
-    ],
-    prioritiesHeading: 'Áherslur okkar',
-    priorities: [
-      { title: 'Tryggja að allar helstu tæknilausnir séu vel nothæfar á íslensku' },
-      { title: 'Auka ábyrga hagnýtingu og þróun á máltækni og gervigreind á Íslandi' },
-      { title: 'Valdefla og auka vitund hjá breiðum hópi notenda í gervigreind og máltækni' },
     ],
     timelineHeading: 'Tímalína',
     timeline: [
@@ -116,39 +188,96 @@ export const home: Record<Locale, HomeContent> = {
     ],
   },
 
+  // The hero headline, the four areas, the results and the "Now" cards were rewritten in December 2026
+  // and are a DRAFT in both languages. The rest of the English is as described below.
   // English: the professional translation (is-to-en, November 2026), word for word, except that
   // "Artificial Intelligence" now comes before "Language Technology" in the description (Almannarómur's wish).
   en: {
     hero: {
-      lines: ['The Future Is', 'Worth Talking About'],
+      lines: ['Making sure technology', 'speaks Icelandic'],
       lede: "Almannarómur is Iceland's Center for Artificial Intelligence and Language Technology. We make sure Icelandic works in the technology people use every day, and help Iceland put AI to work on its own terms. We are an independent non-profit foundation.",
-      cta: 'Read more about our work',
+      primary: 'Explore tools and data',
+      secondary: 'Get support',
     },
+    areasHeading: 'What we do',
+    areas: [
+      {
+        audience: 'For developers and researchers',
+        title: 'Open infrastructure',
+        text: 'Datasets, software, models and benchmarks for Icelandic, open to everyone.',
+        cta: 'Explore tools and data',
+        link: { page: 'solutions' },
+        items: [
+          { label: 'Datasets', note: 'Gigaword Corpus, BÍN, speech data' },
+          { label: 'Software and models', note: 'Speech recognition, speech synthesis, translation, proofing' },
+          { label: 'Benchmarks', note: 'IceEval for language models' },
+        ],
+      },
+      {
+        audience: 'For businesses and public bodies',
+        title: 'Support for adoption',
+        text: 'Advice, computing power and grants for putting AI and language technology to work.',
+        cta: 'Get support',
+        link: { page: 'solutions', hash: 'studningur' },
+        items: [
+          { label: 'Advice and maturity assessment', note: 'Kveikja', link: { project: 'kveikja' } },
+          { label: 'Computing power and expertise', note: 'Glóð', link: { project: 'glod' } },
+          { label: 'Grants', note: 'Skerfur', link: { project: 'skerfur' } },
+        ],
+      },
+      {
+        audience: 'For technology companies and partners',
+        title: 'Icelandic in global technology',
+        text: "We work with the world's largest technology companies and lead international cooperation on languages in AI.",
+        cta: 'See the partnerships',
+        link: { project: 'islenska' },
+        items: [
+          { label: 'Icelandic in global products', note: 'OpenAI, Microsoft, Apple', link: { project: 'islenska' } },
+          { label: 'UNESCO', note: 'Language diversity in AI', link: { project: 'unesco' } },
+          { label: 'New Nordics AI', note: 'The Nordic AI center', link: { project: 'new-nordics' } },
+        ],
+      },
+      {
+        audience: 'For the public, media and policymakers',
+        title: 'The state of Icelandic and AI',
+        text: 'Reports, measurements and education on where we stand.',
+        cta: 'Read the report',
+        link: { report: true },
+        items: [
+          { label: 'The State of AI in Iceland', note: "Almannarómur's report", link: { report: true } },
+          { label: 'Leaderboard', note: 'How well AI models handle Icelandic', status: 'In development' },
+          { label: 'Arena', note: 'Compare the answers of two models', status: 'In development' },
+        ],
+      },
+    ],
+    proofHeading: 'Results',
+    proof: [
+      { figure: '2024', text: 'ChatGPT launches with Icelandic support, in response to calls from Almannarómur and others.' },
+      { figure: '2025', text: 'Microsoft Copilot launches in Icelandic.' },
+      { figure: 'ISK 1bn+', text: 'in European grants to support digital innovation in Iceland.' },
+      { figure: '12 projects', text: 'funded with ISK 60 million in total from Skerfur in 2025.' },
+    ],
     report: {
-      eyebrow: 'The State of AI',
-      title: 'The State of AI: Latest Edition',
+      eyebrow: 'Latest edition',
+      title: 'The State of AI in Iceland',
       text: 'Data, trends, and perspectives on a technology that is already shaping Icelandic society. The latest edition covers the environmental impact of AI, upcoming regulation (the EU AI Act), and a new Gallup survey on which AI tools people in Iceland use.',
       cta: 'Learn more',
     },
-    featuredHeading: 'Projects',
+    featuredHeading: 'Now',
     featured: [
       // As on the Icelandic homepage: the appeal to Apple, which leads to Icelandic in Global Technology.
       {
         slug: 'islenska',
         title: 'We call on Apple',
         text: 'Almannarómur and Business Iceland, in collaboration with the Ministry of Culture, Innovation and Higher Education, call on Apple to bring Icelandic into all its products. It is almost as easy as pressing a button. Sign and join the campaign.',
+        chip: 'Sign the appeal',
       },
       {
-        slug: 'new-nordics',
-        title: 'New Nordics AI',
-        text: 'New Nordics AI is the Nordic and Baltic center for applied AI. We are a founding partner and play a leading role in its work.',
+        slug: 'thin-islenska',
+        title: 'Your Icelandic Matters',
+        text: 'A joint initiative with the Árni Magnússon Institute that collects vocabulary from Icelandic workplaces, so that technology learns to talk about life in Iceland. Take part with your company or institution.',
+        chip: 'Take part',
       },
-    ],
-    prioritiesHeading: 'Our focus',
-    priorities: [
-      { title: 'Ensure that all major technology solutions work well in Icelandic' },
-      { title: 'Expand the responsible use and development of language technology and AI in Iceland' },
-      { title: 'Empower a broad range of users and build awareness of AI and language technology' },
     ],
     timelineHeading: 'Timeline',
     timeline: [
