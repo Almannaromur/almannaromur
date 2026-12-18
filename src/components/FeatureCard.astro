@@ -27,9 +27,12 @@ interface Props {
   imageHeight?: number;
   /** A CSS gradient shown in place of a picture. */
   gradient?: string;
+  /** Level of the title: 2 where the cards come straight after the page title, 3 under a section heading. */
+  headingLevel?: 2 | 3;
 }
 
-const { layout = 'feature', title, description, href, image, category, actionLabel, tabletWide = false, gradient } = Astro.props;
+const { layout = 'feature', title, description, href, image, category, actionLabel, tabletWide = false, gradient, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
 const isListing = layout === 'listing';
 const minHeight = Astro.props.minHeight ?? (isListing ? 626 : 569);
 const imageHeight = Astro.props.imageHeight ?? (isListing ? 306 : 229);
@@ -64,7 +67,7 @@ const media = [
   {!image && gradient && <div class:list={[media, 'shrink-0']} style={`background:${gradient}`} aria-hidden="true" />}
   {/* Listing cards have a fixed height on desktop; their text sits in the middle of the space under the picture. */}
   <div class:list={['flex flex-1 flex-col gap-4 px-6', isListing ? 'pb-10 pt-6 md:justify-center md:pb-0 md:pt-5' : 'pb-[26px] pt-6']}>
-    <h3 class:list={[isListing ? 'type-heading-24 md:type-heading-48' : 'type-heading-32', category && !image && 'pr-24']}>{title}</h3>
+    <Heading class:list={[isListing ? 'type-heading-24 md:type-heading-48' : 'type-heading-32', category && !image && 'pr-24']}>{title}</Heading>
     <p class="type-body-20">{description}</p>
     <div class:list={['flex justify-end', isListing ? 'mt-auto md:mt-0' : 'mt-auto']}>
       {/* As on the old site, the text link is the link, not the whole card. */}

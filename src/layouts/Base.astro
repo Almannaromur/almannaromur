@@ -141,6 +141,17 @@ const switchPath = alternatePath ?? routes.home[other];
             });
           };
           check(false);
+          // Keyboard focus landing in a block that has not scrolled in yet shows it at once,
+          // so the focused link or button is never invisible.
+          document.addEventListener('focusin', (event) => {
+            const block = event.target.closest?.('[data-reveal]:not(.is-revealed)');
+            if (!block) return;
+            const lead = block.revealLead || block;
+            for (const el of pending.filter((el) => el === block || (el.revealLead || el) === lead)) {
+              el.classList.add('is-revealed');
+            }
+            pending = pending.filter((el) => !el.classList.contains('is-revealed'));
+          });
           window.addEventListener('scroll', onScroll, { passive: true });
           window.addEventListener('resize', onScroll);
         } catch {
@@ -148,6 +159,23 @@ const switchPath = alternatePath ?? routes.home[other];
           root.classList.remove('js');
         }
       })();
+    </script>
+    <!--
+      Links that open a new tab (see src/lib/links.ts) say so to screen readers:
+      a hidden "(opnast í nýjum flipa)" after the link text, or added to its label.
+    -->
+    <script is:inline define:vars={{ newTab: t.newTab }}>
+      for (const el of document.querySelectorAll('a[target="_blank"]')) {
+        const label = el.getAttribute('aria-label');
+        if (label) {
+          el.setAttribute('aria-label', `${label} (${newTab})`);
+        } else {
+          const note = document.createElement('span');
+          note.className = 'sr-only';
+          note.textContent = ` (${newTab})`;
+          el.append(note);
+        }
+      }
     </script>
   </body>
 </html>

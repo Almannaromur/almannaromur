@@ -1,19 +1,53 @@
 ---
-/** Markdoc tag {% video %}: an embedded player (Vimeo, YouTube) with rounded corners. */
+/**
+ * Markdoc tag {% video %}: an embedded player (Vimeo, YouTube) with rounded corners.
+ *
+ *   {% video src="…" title="…" /%}
+ *   {% video src="…" title="…" %}What is said and shown in the video, as text.{% /video %}
+ *
+ * The video never starts by itself: an "autoplay" in the address is taken out, so nothing
+ * moves on the page until the visitor presses play. Text between the tags is the video's
+ * transcript, shown in a fold-out under the player for those who cannot see or hear it.
+ */
+import { useTranslations, type Locale } from '../../i18n';
+
 interface Props {
   src: string;
   title: string;
 }
 
 const { src, title } = Astro.props;
+const locale: Locale = Astro.url.pathname.startsWith('/en') ? 'en' : 'is';
+const t = useTranslations(locale);
+const hasTranscript = Astro.slots.has('default');
+
+function withoutAutoplay(address: string) {
+  try {
+    const url = new URL(address);
+    url.searchParams.delete('autoplay');
+    return url.href;
+  } catch {
+    return address;
+  }
+}
 ---
 
 <div class="aspect-[676/380] overflow-clip rounded-card bg-brown">
   <iframe
-    src={src}
+    src={withoutAutoplay(src)}
     title={title}
     loading="lazy"
-    allow="autoplay; fullscreen; picture-in-picture"
+    allow="fullscreen; picture-in-picture"
     allowfullscreen
     class="size-full border-0"></iframe>
 </div>
+{
+  hasTranscript && (
+    <details class="video-transcript mt-4 border-b border-rule">
+      <summary class="type-label-20 cursor-pointer py-4 font-medium">{t.videoTranscript}</summary>
+      <div class="type-body-20 flex flex-col gap-4 pb-6">
+        <slot />
+      </div>
+    </details>
+  )
+}

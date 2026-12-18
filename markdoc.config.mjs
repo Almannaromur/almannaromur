@@ -24,7 +24,8 @@ import { externalLinkAttrs } from './src/lib/links.ts';
  *     {% flipcard title="…" note="…" %}text{% /flipcard %}         turn-over card
  *   {% accordion title="…" %}text{% /accordion %}    expandable row
  *   {% band heading="…" %}text{% /band %}            full-width tinted panel
- *   {% video src="…" title="…" /%}                   embedded video
+ *   {% video src="…" title="…" /%}                   embedded video; text between {% video %} and
+ *                                                    {% /video %} is its transcript, in a fold-out
  *   {% ratings /%}                                   company rating table
  */
 const text = { type: String };
@@ -68,7 +69,6 @@ export default defineMarkdocConfig({
     },
     video: {
       render: component('./src/components/markdoc/Video.astro'),
-      selfClosing: true,
       attributes: { src: { ...text, required: true }, title: { ...text, required: true } },
     },
     ratings: {

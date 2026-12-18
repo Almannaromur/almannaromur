@@ -13,7 +13,8 @@
     "setup:wasm": "node scripts/install-wasm-fallback.mjs",
     "astro": "astro",
     "check:content": "node scripts/check-markdoc.mjs",
-    "check:redirects": "node scripts/check-redirects.mjs"
+    "check:redirects": "node scripts/check-redirects.mjs",
+    "check:a11y": "node scripts/check-a11y.mjs"
   },
   "dependencies": {
     "@astrojs/markdoc": "^2.1.4",
@@ -34,7 +35,9 @@
     "@astrojs/check": "^0.9.12",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "axe-core": "^4.14.1",
     "cheerio": "^1.2.0",
+    "playwright": "^1.66.1",
     "turndown": "^7.2.5",
     "typescript": "^6.0.3"
   },

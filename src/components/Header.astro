@@ -72,10 +72,10 @@ const menuRow = 'type-label-16 block w-full rounded-xs px-2 py-1';
     <nav aria-label={t.menu} class="hidden items-center gap-6 md:flex">
       <!-- Opening, closing and the hover path between the link and the dropdown: see .project-menu in global.css. -->
       <div class="group/menu relative -my-8 py-8" data-project-menu>
+        {/* The link is an ordinary link to the project list; the dropdown under it is a shortcut (Escape closes it). */}
         <a
           href={routes.projects[locale]}
           aria-current={current === 'projects' ? 'page' : undefined}
-          aria-haspopup="true"
           class={link}
         >
           {t.nav.projects}
@@ -142,7 +142,7 @@ const menuRow = 'type-label-16 block w-full rounded-xs px-2 py-1';
           </a>
         ))
       }
-      <a href={switchPath} hreflang={other} lang={other} aria-label={t.switchLanguageLabel} class={link}>
+      <a href={switchPath} hreflang={other} lang={other} class={link}>
         {t.switchLanguage}
       </a>
       <a
@@ -215,12 +215,32 @@ const menuRow = 'type-label-16 block w-full rounded-xs px-2 py-1';
     });
   }
 
+  // Phone menu: Escape closes it and puts focus back on the menu button.
+  for (const details of document.querySelectorAll<HTMLDetailsElement>('[data-site-header] details')) {
+    details.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !details.open) return;
+      details.open = false;
+      details.querySelector('summary')?.focus();
+    });
+  }
+
   // Project dropdown: show the preview image that belongs to the hovered or focused row.
   for (const menu of document.querySelectorAll<HTMLElement>('[data-project-menu]')) {
     const previews = [...menu.querySelectorAll<HTMLElement>('[data-preview]')];
     const show = (slug: string | undefined) => {
       for (const preview of previews) preview.toggleAttribute('data-active', preview.dataset.preview === slug);
     };
+    // Escape closes the dropdown and puts focus back on the link. It opens again once the pointer
+    // or the focus has left it and come back (see [data-dismissed] in global.css).
+    menu.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      menu.toggleAttribute('data-dismissed', true);
+      menu.querySelector<HTMLElement>(':scope > a')?.focus();
+    });
+    menu.addEventListener('pointerleave', () => menu.removeAttribute('data-dismissed'));
+    menu.addEventListener('focusout', (event) => {
+      if (!menu.contains(event.relatedTarget as Node | null)) menu.removeAttribute('data-dismissed');
+    });
     for (const trigger of menu.querySelectorAll<HTMLElement>('[data-preview-trigger]')) {
       const slug = trigger.dataset.previewTrigger;
       trigger.addEventListener('pointerenter', () => show(slug));

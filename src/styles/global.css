@@ -343,6 +343,11 @@
     opacity: 1;
     transition-delay: 0s;
   }
+  /* Closed with Escape (Header.astro): stays shut until the pointer or the focus leaves and returns. */
+  [data-project-menu][data-dismissed] > .project-menu {
+    visibility: hidden;
+    opacity: 0;
+  }
 
   /*
    * Scroll-in, as on the old site: a block marked data-reveal starts transparent
@@ -381,6 +386,31 @@
     html.js [data-reveal] {
       opacity: 1;
       transform: none;
+    }
+    /* On paper: no menu or mailing-list form, the text in black, and addresses of links written out. */
+    .site-header,
+    form[data-newsletter],
+    iframe {
+      display: none !important;
+    }
+    body {
+      background: #fff;
+      color: #000;
+    }
+    .prose a[href^='http']::after {
+      content: ' (' attr(href) ')';
+      font-size: 0.8em;
+      overflow-wrap: anywhere;
+    }
+    h1,
+    h2,
+    h3 {
+      break-after: avoid;
+    }
+    img,
+    figure,
+    tr {
+      break-inside: avoid;
     }
   }
 
@@ -422,6 +452,8 @@
   }
   .flip-card.is-ready > .flip-inner {
     display: grid;
+    /* One column no wider than the card, however long the longest word on a face is. */
+    grid-template-columns: minmax(0, 1fr);
     flex: 1;
     position: relative;
     transform-style: preserve-3d;
@@ -516,6 +548,8 @@
 
   /* Long-form text: news articles and project pages (rendered Markdoc). */
   .prose {
+    /* Words and strings of non-breaking spaces that do not fit break instead of widening the page. */
+    overflow-wrap: break-word;
     font-size: 1.25rem;
     line-height: 1.3;
   }

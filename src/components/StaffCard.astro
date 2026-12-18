@@ -60,7 +60,7 @@ const panelId = `staff-${entry.id}`;
             {bio && bio.split(/\n\s*\n/).map((paragraph) => <p>{paragraph}</p>)}
             {email && (
               <p>
-                <a href={`mailto:${email}`} class="pointer-events-auto hover:underline">
+                <a href={`mailto:${email}`} class="pointer-events-auto underline">
                   {email}
                 </a>
               </p>

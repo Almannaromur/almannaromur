@@ -80,6 +80,7 @@ const latestNews = routes.news[locale] ? (await getNews()).slice(0, 3) : [];
           image={card.image}
           category={t.nav.projects}
           actionLabel={t.readMore}
+          headingLevel={2}
           tabletWide={cards.length % 2 === 1 && i === cards.length - 1}
         />
       ))

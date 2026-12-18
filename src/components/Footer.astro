@@ -51,11 +51,11 @@ const icons: Record<string, ImageMetadata> = { Facebook: facebookIcon, LinkedIn:
   <div class="min-h-10 flex-1"></div>
 
   <div class="relative mx-auto flex w-full max-w-[1382px] flex-col gap-6">
-    <ul class="flex justify-end gap-4">
+    <ul class="flex justify-end gap-3">
       {
         site.social.map((item) => (
           <li>
-            <a href={item.href} {...externalLinkAttrs(item.href)} aria-label={item.label} class="block size-5">
+            <a href={item.href} {...externalLinkAttrs(item.href)} aria-label={item.label} class="grid size-6 place-items-center">
               <img src={icons[item.label].src} alt="" width="20" height="20" class="size-5" />
             </a>
           </li>
