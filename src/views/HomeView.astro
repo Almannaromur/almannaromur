@@ -80,6 +80,7 @@ const latestNews = routes.news[locale] ? (await getNews()).slice(0, 3) : [];
           image={card.image}
           category={t.nav.projects}
           actionLabel={t.readMore}
+          headingLevel={2}
           tabletWide={cards.length % 2 === 1 && i === cards.length - 1}
         />
       ))
@@ -104,7 +105,10 @@ const latestNews = routes.news[locale] ? (await getNews()).slice(0, 3) : [];
       <section class="page-frame pb-24 pt-16 md:pb-[200px] md:pt-[100px]">
         <div class="mb-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 md:mb-[25px]" data-reveal>
           <h2 class="type-heading-56 md:text-[4rem] md:leading-[130px]">{c.newsHeading}</h2>
-          <Action href={routes.news[locale] ?? undefined} class="md:mb-[27px]">{t.readMore}</Action>
+          <Action href={routes.news[locale] ?? undefined} class="md:mb-[27px]">
+            {t.readMore}
+            <span class="sr-only">: {c.newsHeading}</span>
+          </Action>
         </div>
         <div class="grid grid-cols-1 items-start gap-x-6 gap-y-12 sm:grid-cols-3">
           {latestNews.map((entry) => (

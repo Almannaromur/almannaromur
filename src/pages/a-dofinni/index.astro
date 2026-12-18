@@ -50,7 +50,7 @@ const PAGE_SIZE = 10;
 
       <div class="min-w-0">
         <div class="flex flex-col" data-news-list data-page-size={PAGE_SIZE}>
-          {news.map((entry) => <NewsCard entry={entry} layout="list" />)}
+          {news.map((entry) => <NewsCard entry={entry} layout="list" headingLevel={2} />)}
         </div>
         <p class="type-body-24 py-10" data-news-empty hidden>{t.newsEmpty}</p>
         <!--

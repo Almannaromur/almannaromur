@@ -26,8 +26,9 @@ const { entry } = Astro.props;
 const { title, date, category, summary, cover, coverAlt, coverPosition, calloutText, calloutLink, sideText } = entry.data;
 const { Content } = await render(entry);
 // 23px + the 1px border = the old site's 24px inset.
-const box = 'block rounded-card border border-rule p-[23px] text-xl leading-[1.2] whitespace-pre-line';
-const callout = [box, 'bg-yellow/50 text-center font-semibold'];
+// break-words: a long email or web address in the box breaks instead of widening the page.
+const box = 'block rounded-card border border-rule p-[23px] text-xl leading-[1.2] whitespace-pre-line break-words';
+const callout = [box, 'bg-yellow/50 font-semibold'];
 ---
 
 <Base
@@ -48,7 +49,7 @@ const callout = [box, 'bg-yellow/50 text-center font-semibold'];
             {formatDate(date)}
           </time>
         </p>
-        <h1 class="text-balance font-serif text-[clamp(2.375rem,4.52vw,4.0625rem)] leading-[1.24]">{title}</h1>
+        <h1 class="w-full text-balance font-serif text-[clamp(2.375rem,4.52vw,4.0625rem)] leading-[1.24]">{title}</h1>
       </div>
     </header>
 

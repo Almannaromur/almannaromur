@@ -13,6 +13,28 @@ npm run check      # type and template checks
 
 Node 22.23 or newer. If Astro fails to start on Windows with "An Application Control policy has blocked this file", run `npm run setup:wasm` (and again after each `npm install`); see `scripts/install-wasm-fallback.mjs`.
 
+## Accessibility
+
+The target is WCAG 2.2 level AA (the web part of EN 301 549, which lög nr. 20/2026 build on).
+
+```sh
+npm run build && npm run check:a11y   # axe on every built page, desktop and 320px wide
+npm run check:content                 # also lists pictures without a description
+```
+
+`check:a11y` needs a Chromium for Playwright (`npx playwright install chromium`, or `CHROMIUM_PATH`). It finds about half of what can go wrong; keyboard, screen-reader and user testing are still needed.
+
+Rules the code follows, so new work keeps them:
+
+- Text contrast at least 4.5:1 (3:1 for large text). Faded text uses `opacity-70` at the lightest.
+- Card titles take a `headingLevel`: 2 straight after the page title, 3 under a section heading. Levels in news text are not checked yet (many old articles start at `###`).
+- Links to other websites open in a new tab (`src/lib/links.ts`); `Base.astro` adds a hidden "(opnast í nýjum flipa)" / "(opens in a new tab)" to each.
+- Anything that opens (project dropdown, phone menu, flip cards, staff cards) closes with Escape. The side of a flip card that is turned away is `inert`.
+- A block that scrolls in (`data-reveal`) is shown at once when keyboard focus enters it.
+- Videos never start by themselves; text between `{% video %}` and `{% /video %}` is the transcript.
+- News cover pictures are silent on cards and described (`coverAlt`) on the article page.
+- Long words must not widen the page at 320px: headings and `.prose` break words that do not fit.
+
 ## Where things live
 
 | What | Where |

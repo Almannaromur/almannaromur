@@ -338,10 +338,34 @@
     top: calc(100% + 2px);
   }
   [data-project-menu]:hover > .project-menu,
-  [data-project-menu]:focus-within > .project-menu {
+  [data-project-menu][data-open] > .project-menu {
     visibility: visible;
     opacity: 1;
     transition-delay: 0s;
+  }
+  /*
+   * The arrow button that opens the menu from the keyboard (Header.astro). It shows only while it
+   * has keyboard focus, so the bar looks the same for the pointer. Without JavaScript it is left out.
+   */
+  .project-menu-toggle {
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+  html.js .project-menu-toggle {
+    display: grid;
+  }
+  .project-menu-toggle:focus-visible {
+    opacity: 1;
+    outline-offset: 0; /* it sits in the gap between two links */
+  }
+  [data-project-menu][data-open] .project-menu-toggle svg {
+    rotate: 180deg;
+  }
+  /* Closed with Escape while hovering (Header.astro): stays shut until the pointer leaves and returns. */
+  [data-project-menu][data-dismissed] > .project-menu {
+    visibility: hidden;
+    opacity: 0;
   }
 
   /*
@@ -381,6 +405,31 @@
     html.js [data-reveal] {
       opacity: 1;
       transform: none;
+    }
+    /* On paper: no menu or mailing-list form, the text in black, and addresses of links written out. */
+    .site-header,
+    form[data-newsletter],
+    iframe {
+      display: none !important;
+    }
+    body {
+      background: #fff;
+      color: #000;
+    }
+    .prose a[href^='http']::after {
+      content: ' (' attr(href) ')';
+      font-size: 0.8em;
+      overflow-wrap: anywhere;
+    }
+    h1,
+    h2,
+    h3 {
+      break-after: avoid;
+    }
+    img,
+    figure,
+    tr {
+      break-inside: avoid;
     }
   }
 
@@ -422,6 +471,8 @@
   }
   .flip-card.is-ready > .flip-inner {
     display: grid;
+    /* One column no wider than the card, however long the longest word on a face is. */
+    grid-template-columns: minmax(0, 1fr);
     flex: 1;
     position: relative;
     transform-style: preserve-3d;
@@ -516,6 +567,8 @@
 
   /* Long-form text: news articles and project pages (rendered Markdoc). */
   .prose {
+    /* Words and strings of non-breaking spaces that do not fit break instead of widening the page. */
+    overflow-wrap: break-word;
     font-size: 1.25rem;
     line-height: 1.3;
   }

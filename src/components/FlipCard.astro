@@ -7,7 +7,8 @@
  *   trigger="hover"  turns while the pointer is over it; on touch screens it
  *                    turns on tap (Um okkur, project pages)
  * Links on the front stay clickable. The card is also operable from the
- * keyboard. Without JavaScript both faces are shown, stacked.
+ * keyboard; the face that is turned away is inert, so focus and screen readers
+ * only meet the face that shows. Without JavaScript both faces are shown, stacked.
  */
 interface Props {
   /** What the card is about, for the screen-reader labels of the toggle. */
@@ -37,7 +38,7 @@ const face = 'flip-face flex flex-col overflow-clip rounded-card border border-r
 
 <div class:list={['flip-card', className]} data-flip-card data-flip-trigger={trigger}>
   <div class="flip-inner">
-    <div class:list={[face, 'flip-front', frontClass]}>
+    <div class:list={[face, 'flip-front', frontClass]} data-flip-front>
       <button
         type="button"
         class="flip-toggle absolute inset-0 cursor-pointer rounded-card"
@@ -50,7 +51,7 @@ const face = 'flip-face flex flex-col overflow-clip rounded-card border border-r
         <slot name="front" />
       </div>
     </div>
-    <div id={backId} class:list={[face, 'flip-back', backClass]}>
+    <div id={backId} class:list={[face, 'flip-back', backClass]} data-flip-back>
       <button
         type="button"
         class="flip-toggle absolute inset-0 cursor-pointer rounded-card"
@@ -73,9 +74,18 @@ const face = 'flip-face flex flex-col overflow-clip rounded-card border border-r
     card.classList.add('is-ready');
     requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('is-animated')));
     const hover = card.dataset.flipTrigger === 'hover';
+    const front = card.querySelector<HTMLElement>('[data-flip-front]');
+    const back = card.querySelector<HTMLElement>('[data-flip-back]');
+    // Only the face that shows takes focus and is read out.
+    const faces = (flipped: boolean) => {
+      if (front) front.inert = flipped;
+      if (back) back.inert = !flipped;
+    };
+    faces(false);
     const set = (flipped: boolean) => {
       card.classList.toggle('is-flipped', flipped);
       show.setAttribute('aria-expanded', String(flipped));
+      faces(flipped);
       // Keep keyboard focus on the face that is now visible.
       (flipped ? hide : show).focus({ preventScroll: true });
     };
@@ -91,6 +101,13 @@ const face = 'flip-face flex flex-col overflow-clip rounded-card border border-r
       if (event.key === 'Escape' && card.classList.contains('is-flipped')) set(false);
     });
     if (hover) {
+      // Turned by the pointer alone (CSS): the back shows, so its links must work while it does.
+      card.addEventListener('pointerenter', () => {
+        if (mouse.matches && back) back.inert = false;
+      });
+      card.addEventListener('pointerleave', () => {
+        if (mouse.matches && !card.classList.contains('is-flipped')) faces(false);
+      });
       // A card latched by tap or keyboard lets go when the pointer or focus moves on.
       card.addEventListener('pointerleave', () => {
         if (mouse.matches && card.classList.contains('is-flipped') && !card.matches(':focus-within')) set(false);

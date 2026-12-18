@@ -7,6 +7,9 @@
  *   node scripts/check-markdoc.mjs <filter>   files whose path contains <filter>
  *
  * Exit code 1 when something is found.
+ *
+ * Pictures without a description (alt text) are listed at the end as a reminder. They do
+ * not fail the check: a picture that is only decoration is right to have none.
  */
 import Markdoc from '@markdoc/markdoc';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -24,6 +27,7 @@ const files = walk(path.join(ROOT, 'src/content')).filter((f) => !filter || f.in
 
 const text = (node) => (node.type === 'text' ? node.attributes.content ?? '' : (node.children ?? []).map(text).join(''));
 let problems = 0;
+const undescribed = [];
 for (const file of files) {
   const source = readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
   const m = source.match(/^---\n[\s\S]*?\n---\n?/);
@@ -31,6 +35,11 @@ for (const file of files) {
   const body = m ? source.slice(m[0].length) : source;
   const ast = Markdoc.parse(body);
   const found = [];
+  const name = path.relative(ROOT, file).replace(/\\/g, '/');
+  if (/^cover:\s*\S/m.test(m?.[0] ?? '') && !/^coverAlt:\s*(?!''|"")\S/m.test(m[0])) undescribed.push(`${name}: cover picture`);
+  for (const node of ast.walk()) {
+    if (node.type === 'image' && !String(node.attributes.alt ?? '').trim()) undescribed.push(`${name} line ${(node.lines?.[0] ?? 0) + offset + 1}: ${node.attributes.src}`);
+  }
   for (const e of Markdoc.validate(ast, config)) found.push(`line ${(e.lines?.[0] ?? 0) + offset + 1}: [${e.error.level}] ${e.error.id}: ${e.error.message}`);
   // Markers that stayed in the text: unparsed emphasis, stray backslashes, entities, tag syntax.
   for (const node of ast.walk()) {
@@ -48,6 +57,10 @@ for (const file of files) {
     console.log(`\n${path.relative(ROOT, file).replace(/\\/g, '/')}`);
     for (const f of [...new Set(found)]) console.log('  ' + f);
   }
+}
+if (undescribed.length) {
+  console.log(`\nPictures without a description (${undescribed.length}), for screen readers:`);
+  for (const u of undescribed) console.log('  ' + u);
 }
 console.log(`\n${files.length} files checked, ${problems} problem(s)`);
 process.exit(problems ? 1 : 0);
