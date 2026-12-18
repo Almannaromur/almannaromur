@@ -72,7 +72,12 @@ const menuRow = 'type-label-16 block w-full rounded-xs px-2 py-1';
     <nav aria-label={t.menu} class="hidden items-center gap-6 md:flex">
       <!-- Opening, closing and the hover path between the link and the dropdown: see .project-menu in global.css. -->
       <div class="group/menu relative -my-8 py-8" data-project-menu>
-        {/* The link is an ordinary link to the project list; the dropdown under it is a shortcut (Escape closes it). */}
+        {/*
+          The link is an ordinary link to the project list; the dropdown under it is a shortcut.
+          The pointer opens it by hovering. The keyboard passes straight on to the next link, unless
+          the small arrow button after the link is pressed: it opens and closes the dropdown
+          (Escape closes it too). The button shows only while it has keyboard focus.
+        */}
         <a
           href={routes.projects[locale]}
           aria-current={current === 'projects' ? 'page' : undefined}
@@ -80,7 +85,20 @@ const menuRow = 'type-label-16 block w-full rounded-xs px-2 py-1';
         >
           {t.nav.projects}
         </a>
+        <button
+          type="button"
+          class="project-menu-toggle absolute left-full top-1/2 ml-0.5 grid size-5 -translate-y-1/2 place-items-center rounded-xs"
+          aria-expanded="false"
+          aria-controls="project-menu"
+          aria-label={t.projectsSubmenu}
+          data-project-menu-toggle
+        >
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3.5 6 4.5 4.5L12.5 6" />
+          </svg>
+        </button>
         <div
+          id="project-menu"
           class="project-menu absolute -left-[18px] top-[calc(100%-14px)] flex w-[625px] items-start gap-[42px] rounded-card border border-brown bg-canvas px-[21px] py-[19px] drop-shadow-[0_10px_10px_rgb(0_0_0/0.05)]"
         >
           <ul class="flex w-[261px] shrink-0 flex-col gap-1.5">
@@ -230,16 +248,30 @@ const menuRow = 'type-label-16 block w-full rounded-xs px-2 py-1';
     const show = (slug: string | undefined) => {
       for (const preview of previews) preview.toggleAttribute('data-active', preview.dataset.preview === slug);
     };
-    // Escape closes the dropdown and puts focus back on the link. It opens again once the pointer
-    // or the focus has left it and come back (see [data-dismissed] in global.css).
+    // Keyboard: the arrow button opens and closes the dropdown. Focus leaving the menu closes it.
+    const toggle = menu.querySelector<HTMLButtonElement>('[data-project-menu-toggle]');
+    const setOpen = (open: boolean) => {
+      menu.toggleAttribute('data-open', open);
+      toggle?.setAttribute('aria-expanded', String(open));
+    };
+    toggle?.addEventListener('click', () => {
+      menu.removeAttribute('data-dismissed');
+      setOpen(!menu.hasAttribute('data-open'));
+    });
+    // Escape closes the dropdown. Opened with the button, focus goes back to the button. Opened by
+    // hovering, it stays shut until the pointer has left and come back (see [data-dismissed] in global.css).
     menu.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape') return;
-      menu.toggleAttribute('data-dismissed', true);
-      menu.querySelector<HTMLElement>(':scope > a')?.focus();
+      if (menu.hasAttribute('data-open')) {
+        setOpen(false);
+        toggle?.focus();
+      } else {
+        menu.toggleAttribute('data-dismissed', true);
+      }
     });
     menu.addEventListener('pointerleave', () => menu.removeAttribute('data-dismissed'));
     menu.addEventListener('focusout', (event) => {
-      if (!menu.contains(event.relatedTarget as Node | null)) menu.removeAttribute('data-dismissed');
+      if (!menu.contains(event.relatedTarget as Node | null)) setOpen(false);
     });
     for (const trigger of menu.querySelectorAll<HTMLElement>('[data-preview-trigger]')) {
       const slug = trigger.dataset.previewTrigger;
